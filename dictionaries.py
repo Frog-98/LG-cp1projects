@@ -4,7 +4,7 @@
 
 car = {
     "make": "Jeep",
-    "model": "Wangler",
+    "model": "Wrangler",
     "color": "silver",
     "year": 2023
 }
