@@ -19,7 +19,7 @@ food = {
 }
 
 for category, items in food.items():
-    print(f"\n    {category.replace('_', ' ').title()}    ")
+    print(f"\n {category.replace(' ').title()}")
     for item, price in items.items():
         print(f"{item}: ${price:.2f}")
 
