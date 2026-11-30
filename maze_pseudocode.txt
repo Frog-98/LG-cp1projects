@@ -1,0 +1,27 @@
+#Lincoln Girot, Maze Pseudocode
+
+RANDOMCHOICE = (0 OR 1)
+SET r to RANDOMCHOICE
+SET 1 to wall
+SET 0 to path
+
+SET line1 to list of numbers(1, 0, 1, 1, 1, 1, 1, 1)
+SET line2 to list of numbers(1, 0, 0, 0, 0, 1, r, 1)
+SET line3 to list of numbers(1, 1, 1, 1, 0, 1, r, 1)
+SET line4 to list of numbers(1, r, 0, 0, 0, 1, r, 1)
+SET line5 to list of numbers(1, r, 0, 1, 1, 1, 1, 1)
+SET line6 to list of numbers(1, r, 0, 0, 0, 0, 0, 1)
+SET line7 to list of numbers(1, r, r, r, r, r, 0, 1)
+SET line8 to list of numbers(1, 1, 1, 1, 1, 1, 0, 1)
+
+DISPLAY (
+        line1
+        line2
+        line3
+        line4
+        line5
+        line6
+        line7
+        line8
+        )
+
