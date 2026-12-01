@@ -7,3 +7,5 @@ user_input = input("Would you like to encode or decode?")
 if user_input == ("encode").lower().strip():
     encode = input("What would you like to encode?")
 
+if user_input 
+

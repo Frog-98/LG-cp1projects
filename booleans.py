@@ -9,3 +9,5 @@ if 18 < age:
     print("You an adult!")
 
     print(bool(age))
+
+print("a")
