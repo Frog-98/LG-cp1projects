@@ -27,7 +27,6 @@ DISPLAY (
 
 FUNCTION setup_screen
         #Job: create the screen and drawing turtle
-        
 
 FUNCTION carve_path(grid)
         #Job: mark a path from the top-left to the bottom-right
