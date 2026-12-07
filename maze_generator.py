@@ -30,3 +30,5 @@ for row, line in enumerate(maze):
             pen.goto(x, y)
             pen.stamp()
 t.done()
+
+
