@@ -2,9 +2,6 @@
 import random
 import turtle as t
 
-random_choice = random.randint(0, 1)
-r = random_choice
-
 line1 = [1, 0, 1, 1, 1, 1, 1, 1, 1,  1]
 line2 = [1,0,0,0,0,0,"r","r","r",1]
 line3 = [1, 1, 1, 0,"r" ,0, 0, 0, 0, 1]
@@ -33,3 +30,5 @@ for row, line in enumerate(maze):
             pen.goto(x, y)
             pen.stamp()
 t.done()
+
+
