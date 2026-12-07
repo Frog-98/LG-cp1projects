@@ -1,0 +1,6 @@
+#Lincoln Girot, Final Project Pseudocode
+
+player_health = 300
+still_life_health = 100
+pirate_clark_health = 500
+
