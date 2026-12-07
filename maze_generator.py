@@ -3,11 +3,11 @@ import random
 import turtle as t
 
 line1 = [1, 0, 1, 1, 1, 1, 1, 1, 1,  1]
-line2 = [1,0,0,0,0,0,"r","r","r",1]
+line2 = [1,0,0,0,0,0,1,"r","r",1]
 line3 = [1, 1, 1, 0,"r" ,0, 0, 0, 0, 1]
 line4 = [1,0, 0, 0,"r", 0,"r","r", 0, 1]
 line5 = [1, 0, 1, 1, 1, 0, "r", 0, 0, 1]
-line6 = [1, 0, 1, 0, "r", 0,1, 0,"r", 1]
+line6 = [1, 0, 1, 0, 0, 0,1, 0,"r", 1]
 line7 = [1, 0, 0, 0,"r","r","r", 0,"r", 1]
 line8 = [1,"r","r","r","r","r", 0, 0,"r",1]
 line9 = [1,"r","r","r","r",1,0,1,"r", 1]
@@ -30,5 +30,4 @@ for row, line in enumerate(maze):
             pen.goto(x, y)
             pen.stamp()
 t.done()
-
 
