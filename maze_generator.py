@@ -4,6 +4,7 @@ import turtle as t
 
 #Setup, this is the stage that creates the basic guide for creating the maze
 #"1" is a wall, "0" is a path and "r" is randomly generated as eaither a path or wall
+#
 line1 = [1, 0, 1, 1, 1, 1, 1, 1, 1,  1]
 line2 = [1,0,0,0,0,0,1,"r","r",1]
 line3 = [1, 1, 1, 0,"r" ,0, 0, 0, 0, 1]
@@ -21,7 +22,7 @@ maze = [line1, line2, line3, line4, line5, line6, line7, line8, line9, line10]
 #Setup, this gets the maze ready for drawing
 pen = t.Turtle()
 pen.penup()
-pen.speed(100)
+pen.speed(1000)
 pen.shape("square")
 
 #Setup/Drawing, This makes it so "r" randomly generates while also drawing the entire maze

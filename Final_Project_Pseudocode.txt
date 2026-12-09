@@ -1,6 +1,15 @@
 #Lincoln Girot, Final Project Pseudocode
 
-player_health = 300
-still_life_health = 100
-pirate_clark_health = 500
+SET player_health 300
+SET enemy_health 100
+SET boss_health 500
 
+SET player_luck 50
+SET player_sanity 100
+SET player_hunger 100
+
+IF player_luck > 50 AND player luck < 75
+    luck = level_2
+
+IF player_health <= 0
+    END GAME
