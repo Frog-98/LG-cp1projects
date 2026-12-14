@@ -2,6 +2,8 @@
 
 import math
 
+true = True
+
 break_other = False
 while True:
     while True:
@@ -31,3 +33,7 @@ while True:
 
     print(f"{number_list[0]}! is:")
     print(*factored_number_list)
+    print("This is a test comment")
+
+    if true is True:
+        true is True

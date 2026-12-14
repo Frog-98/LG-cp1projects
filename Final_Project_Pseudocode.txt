@@ -8,8 +8,109 @@ SET player_luck 50
 SET player_sanity 100
 SET player_hunger 100
 
+IF player_luck = 50
+    luck SET level1
+
 IF player_luck > 50 AND player luck < 75
-    luck = level_2
+    luck SET level2
+
+IF player_luck > 75 AND player luck <= 100
+    luck = level3
 
 IF player_health <= 0
     END GAME
+
+
+
+LEAVE SET FALSE
+WHILE LEAVE FALSE
+
+    DISPLAY "You wake up in a yellow room with flourescent lights buzzing there is a door in front of you, would you like to leave?"
+
+    IF PLAYER INPUT IS "yes"
+        LEAVE SET TRUE
+
+END
+
+LEAVE SET FALSE
+WHILE LEAVE FALSE
+    DISPLAY "The door leads to another yellow room, there is a door and something lying on the ground near the corner"
+    DISPLAY "Options: Investigate, Leave"
+
+    IF PLAYER INPUT IS "Investigate"
+        DISPLAY "you walk over to the corner, its a bag of chips. You eat them"
+        SET PLAYER LUCKINESS SET 80
+        CONTINUE
+    
+    IF PLAYER INPUT IS LEAVE
+        LEAVE SET TRUE
+END
+
+LEAVE SET FALSE
+PLAYER TURN SET FALSE
+WHILE LEAVE FALSE
+    DISPLAY "You walk into a large, featureless yellow room"
+    DISPLAY "Options: Investigate, Leave"
+
+    IF PLAYER INPUT IS "Investigate" AND luck IS < 100
+        DISPLAY "A vaguely humanoid creature stumbles through the wall behind you, it begins to hobble towards you"
+        DISPLAY "Options: Punch, Kick"
+        combat SET TRUE
+
+            WHILE combat IS TRUE:
+
+                IF PLAYER INPUT IS "Punch" OR "Kick"
+                DISPLAY "You attack the creature and it stumbles backwards"
+                enemy_health - 50
+                PLAYER TURN TRUE
+
+                IF PLAYER TURN TRUE
+                    DISPLAY "The creature akwardly stumbles towards you and swipes at you, you are hit"
+                    player_health - 25
+
+                IF enemy_health = 0
+                    DISPLAY "You hit the creature and it stumbles backwards onto the floor, no longer moving"
+                    END
+
+                IF player_health = 0
+                    DISPLAY "The creature tackles you and you are not able to fight it away"
+                    DISPLAY "YOU DIED"
+                    END
+            combat FALSE
+LEAVE SET TRUE
+
+LEAVE SET FALSE
+WHILE LEAVE FALSE
+DISPLAY "You look at the wall that the creature somehow phased through, it appears to be flickering, you walk up to it"
+DISPLAY "As you touch the wall your hand goes straight through it, yoy decide to fully step through"
+DISPLAY "There is a large room, in the center there is a tall humanoid figure in a pirate hat, its face is a mangled blob, it turns to face you"
+DISPLAY "Options: Punch, Kick"
+COMBAT SET TRUE
+
+    WHILE combat IS TRUE:
+
+                IF PLAYER INPUT IS "Punch" OR "Kick"
+                DISPLAY "You attack the giant creature and it stumbles backwards, angered"
+                enemy_health - 100
+                PLAYER TURN TRUE
+
+                IF PLAYER TURN TRUE
+                    DISPLAY "The creature lumbers towards you and swipes at you, you are hit and go flying"
+                    player_health - 25
+
+                IF enemy_health = 0
+                    DISPLAY "You look down and see the cretaures wooden peg leg, you kick at it and it snaps, the creature collapses to the ground, not moving"
+                    win SET TRUE
+                    END
+
+                IF player_health = 0
+                    DISPLAY "The creature swings its giant arm at you and you go flying into the pale yellow wall"
+                    DISPLAY "YOU DIED"
+                    END
+
+    combat FALSE
+LEAVE SET TRUE
+
+IF win IS TRUE
+DISPLAY "You step over the fallen creature towards the door and leave"
+DISLAY "YOU WIN"
