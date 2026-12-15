@@ -1,5 +1,7 @@
 #Lincoln Girot, Final Project
 
+import random
+
 player_health = 300
 enemy_health = 100
 boss_health = 500
@@ -7,6 +9,8 @@ boss_health = 500
 player_luck = 50 #increases chances of finding hidden items
 player_strength = 25 #determines damage
 player_hunger = 100 #player fails if this reaches 0
+
+items = ["bag of chips", "granola bar", "bananaye"]
 
 leave = False 
 while leave is False:
@@ -21,22 +25,36 @@ while leave is False:
     
 
 leave = False
+door2 = False
 chips_eaten = False
-print("The door leads to another yellow room, there is a door and something lying on the ground near the corner.")
+print("The door leads to another yellow room, there are 2 doors and something lying on the ground near the corner.")
 while leave is False:
-    if chips_eaten == False:
-        print("Options: (investigate), (leave)")
-    if chips_eaten == True:
-         print("Option: (leave)")
-
+    if chips_eaten == False and door2 == False:
+        print("Options: (investigate), (door1), (door2)")
+    if chips_eaten == True and door2 == False:
+         print("Options: (door1), (door2)")
+    if chips_eaten == True and door2 == True:
+        print("Options: (yes), (no)")
+    if chips_eaten == False and door2 == True:
+        print("Options: (yes), (no)")
     answer = input(". ").lower().strip()
     if answer == "investigate":
-        print("You investigate the object in the corner, it is a bag of chips, you pick it up and eat it.")
+        print("You investigate the object in the corner, it is a", random.choice(items), "you pick it up and eat it.")
         player_luck = 80
         chips_eaten = True
-    elif answer == "leave":
+    elif answer == "door1":
         leave = True
         print("You walk through the door into the next room.")
+    elif answer == "door2":
+        leave = False
+        door2 = True
+        print("You open the door and enter a dark room, you get an uneasy feeling and then hear something behind one of the many doors in the room would you like to continue on?")
+    elif answer == "yes":
+             leave = True
+    elif answer == "no":
+             leave = False
+             door2 = False
+             print("you turn back around.")
     else:
         print("Invalid Answer.")
 
@@ -73,6 +91,7 @@ while leave is False:
                 print("You Died")
                 exit()
                 combat = False
+                break
     leave = True
 
 leave = False
@@ -99,6 +118,8 @@ while leave is False:
                 print("You realize the creature has a pirate peg leg, you kick at it and it snaps, the creature falls to the ground, no longer moving.")
                 print("You Win!")
                 combat = False
+                break
+                exit()
 
             if player_health <= 0:
                 print("You attempt to fight back but the creature picks you up with its long arms and throws you.")
