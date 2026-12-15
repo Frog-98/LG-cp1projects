@@ -10,7 +10,19 @@ player_luck = 50 #increases chances of finding hidden items
 player_strength = 25 #determines damage
 player_hunger = 100 #player fails if this reaches 0
 
-items = ["bag of chips", "granola bar", "bananaye"]
+
+def display_stats():
+     
+    print(f"health = {player_health}")
+    print(f"luck = {player_luck}")
+    print(f"strength = {player_strength}")
+
+items = ["bag of chips", "granola bar", "banana"]
+
+player_display = input("stats").lower().strip()
+
+if player_display == ("stats"):
+    display_stats()
 
 leave = False 
 while leave is False:
